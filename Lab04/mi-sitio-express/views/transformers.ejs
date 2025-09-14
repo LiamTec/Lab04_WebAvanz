@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Transformers Database</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<body class="container">
+
+  <h3 class="center-align">Base de Datos de Transformers</h3>
+
+  <form action="/transformers" method="POST">
+    <div class="input-field">
+      <input id="nombre" type="text" name="nombre" required>
+      <label for="nombre">Nombre</label>
+    </div>
+
+    <div class="input-field">
+      <select id="bando" name="bando" required>
+        <option value="" disabled selected>Seleccionar bando</option>
+        <option value="Autobot">Autobot</option>
+        <option value="Decepticon">Decepticon</option>
+        <option value="Neutral">Neutral</option>
+      </select>
+      <label for="bando">Bando</label>
+    </div>
+
+    <div class="input-field">
+      <input id="altMode" type="text" name="altMode" required>
+      <label for="altMode">Modo Alternativo</label>
+    </div>
+
+    <div class="input-field">
+      <input id="planeta" type="text" name="planeta" required>
+      <label for="planeta">Planeta de Origen</label>
+    </div>
+
+    <div class="input-field">
+      <input id="habilidad" type="text" name="habilidad" required>
+      <label for="habilidad">Habilidad Especial</label>
+    </div>
+
+    <button type="submit" class="waves-effect waves-light btn">Agregar Transformer</button>
+    <a href="/" class="waves-effect waves-light btn grey">Volver</a>
+  </form>
+
+  <h4 class="center-align">Transformers Registrados</h4>
+
+  <% if (transformers.length === 0) { %>
+    <p>No hay Transformers registrados aún.</p>
+  <% } else { %>
+    <table class="striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Bando</th>
+          <th>Modo Alternativo</th>
+          <th>Planeta</th>
+          <th>Habilidad</th>
+          <th>Fecha Registro</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% transformers.forEach(transformer => { %>
+          <tr>
+            <td><%= transformer.id %></td>
+            <td><%= transformer.nombre %></td>
+            <td><%= transformer.bando %></td>
+            <td><%= transformer.altMode %></td>
+            <td><%= transformer.planeta %></td>
+            <td><%= transformer.habilidad %></td>
+            <td><%= transformer.fechaCreacion %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var elems = document.querySelectorAll('select');
+      var instances = M.FormSelect.init(elems, {});
+    });
+  </script>
+</body>
+</html>
